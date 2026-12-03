@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Instagram, Youtube, Linkedin, Facebook, Mail, Heart } from "lucide-react";
-import Logo from "@/components/ui/Logo";
+import { Instagram, Youtube, Linkedin, Facebook, Heart } from "lucide-react";
 import { createPageUrl } from "@/utils";
 
 const footerLinks = {

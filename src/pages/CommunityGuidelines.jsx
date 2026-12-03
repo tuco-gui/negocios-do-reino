@@ -4,8 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { 
   Heart, 
   Users, 
-  Shield, 
-  AlertTriangle,
+  Shield,
   CheckCircle,
   XCircle,
   Scale

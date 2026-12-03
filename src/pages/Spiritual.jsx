@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Book, BookOpen, Heart, MessagesSquare, ArrowRight } from "lucide-react";
 import PublicHeader from "@/components/layout/PublicHeader";
 import PublicFooter from "@/components/layout/PublicFooter";
-import PageNavigation from "@/components/ui/PageNavigation";
 import { createPageUrl } from "@/utils";
 
 const spiritualResources = [

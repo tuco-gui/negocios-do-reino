@@ -4,21 +4,15 @@ import { community } from '@/api/communityClient';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { 
   MessageSquare, 
   Heart, 
   Briefcase,
   Pin,
-  Lock,
-  Eye,
-  ArrowRight,
-  TrendingUp
+  Eye
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
-import { format } from "date-fns";
-import { ptBR } from "date-fns/locale";
 
 const forumIcons = {
   heart: Heart,

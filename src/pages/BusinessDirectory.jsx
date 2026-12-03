@@ -5,18 +5,15 @@ import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { 
   Search, 
   MapPin,
   Building2,
-  Star,
   CheckCircle,
   Grid,
-  List,
-  Filter
+  List
 } from "lucide-react";
 import BusinessCard from "@/components/cards/BusinessCard";
 import PageNavigation from "@/components/ui/PageNavigation";

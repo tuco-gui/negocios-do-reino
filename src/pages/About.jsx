@@ -6,7 +6,6 @@ import {
   Heart, 
   Target, 
   Users, 
-  BookOpen, 
   Star,
   Quote,
   Lightbulb,

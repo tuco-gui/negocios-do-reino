@@ -17,9 +17,7 @@ import {
   Loader2,
   CheckCircle,
   Crown,
-  MapPin,
-  Briefcase,
-  Church
+  MapPin
 } from "lucide-react";
 
 const states = [

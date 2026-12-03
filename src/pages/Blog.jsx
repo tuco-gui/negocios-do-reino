@@ -11,16 +11,11 @@ import {
   Search,
   Clock,
   Eye,
-  Calendar,
-  TrendingUp,
-  Plus
+  TrendingUp
 } from "lucide-react";
 import PublicHeader from "@/components/layout/PublicHeader";
 import PublicFooter from "@/components/layout/PublicFooter";
-import PageNavigation from "@/components/ui/PageNavigation";
 import { createPageUrl } from "@/utils";
-import { format } from "date-fns";
-import { ptBR } from "date-fns/locale";
 
 const categoryLabels = {
   fe_negocios: "Fé & Negócios",

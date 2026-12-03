@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
-import { Search, CheckCircle, XCircle, Star, Eye, Edit, Trash2 } from "lucide-react";
+import { Search, Eye, Edit, Trash2 } from "lucide-react";
 import { Link } from 'react-router-dom';
 import { createPageUrl } from "@/utils";
 

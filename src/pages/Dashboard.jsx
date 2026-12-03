@@ -3,9 +3,8 @@ import { Link } from 'react-router-dom';
 import { community } from '@/api/communityClient';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { 
@@ -15,14 +14,12 @@ import {
   ArrowRight,
   Play,
   Crown,
-  Calendar,
   TrendingUp,
   CheckCircle,
   Clock
 } from "lucide-react";
 import CourseCard from "@/components/cards/CourseCard";
 import DevotionalCard from "@/components/cards/DevotionalCard";
-import StreakWidget from "@/components/spiritual/StreakWidget";
 import SpiritualJourney from "@/components/spiritual/SpiritualJourney";
 import { createPageUrl } from "@/utils";
 

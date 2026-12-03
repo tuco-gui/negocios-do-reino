@@ -5,19 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { 
-  ArrowRight, 
-  BookOpen, 
-  Building2, 
-  Heart, 
-  Users, 
-  Sparkles, 
   Target, 
   TrendingUp,
   CheckCircle,
-  Star,
   Play,
   ChevronDown,
-  Lightbulb,
   Zap
 } from "lucide-react";
 import PublicHeader from "@/components/layout/PublicHeader";

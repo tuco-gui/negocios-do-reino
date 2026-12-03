@@ -15,7 +15,6 @@ import {
   Share2,
   Highlighter,
   X,
-  Check,
   Settings,
   Type,
   BookOpen,

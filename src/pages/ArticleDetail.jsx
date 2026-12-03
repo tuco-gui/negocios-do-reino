@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { community } from '@/api/communityClient';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { motion } from 'framer-motion';
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -10,8 +9,6 @@ import { Textarea } from "@/components/ui/textarea";
 import EbookDownloadModal from "@/components/modals/EbookDownloadModal";
 import { 
   ArrowLeft,
-  Clock,
-  Eye,
   Share2,
   Download,
   FileText,
@@ -28,7 +25,6 @@ import {
 } from "lucide-react";
 import PublicHeader from "@/components/layout/PublicHeader";
 import PublicFooter from "@/components/layout/PublicFooter";
-import PageNavigation from "@/components/ui/PageNavigation";
 import { createPageUrl } from "@/utils";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";

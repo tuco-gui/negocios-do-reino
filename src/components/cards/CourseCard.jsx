@@ -2,7 +2,7 @@ import React from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Clock, BookOpen, Play, FileText, Star, Lock } from "lucide-react";
+import { Clock, BookOpen, Play, FileText, Lock } from "lucide-react";
 
 const categoryLabels = {
   financas: "Finanças",

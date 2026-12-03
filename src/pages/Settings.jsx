@@ -5,10 +5,8 @@ import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { 
-  Settings as SettingsIcon, 
   Bell,
   Shield,
   LogOut,
@@ -18,9 +16,7 @@ import {
   Mail,
   MessageSquare,
   Eye,
-  EyeOff,
-  Crown,
-  Trash2
+  Crown
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import { Link } from 'react-router-dom';

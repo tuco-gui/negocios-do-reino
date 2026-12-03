@@ -8,16 +8,13 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Separator } from "@/components/ui/separator";
 import { 
-  Play, 
   FileText, 
   CheckCircle, 
   ArrowLeft,
   ArrowRight,
   Download,
   BookOpen,
-  Lock,
   ExternalLink
 } from "lucide-react";
 import ReactMarkdown from 'react-markdown';

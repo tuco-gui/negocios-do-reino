@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { community } from '@/api/communityClient';
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, X, LogIn, UserPlus, User, Bell } from "lucide-react";
+import { Menu, LogIn, UserPlus, Bell } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import { createPageUrl } from "@/utils";
 import {

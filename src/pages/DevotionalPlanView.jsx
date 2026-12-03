@@ -15,8 +15,7 @@ import {
   Check, 
   ChevronLeft, 
   ChevronRight,
-  Calendar,
-  Flame
+  Calendar
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 

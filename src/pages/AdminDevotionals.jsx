@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
-import { Search, Eye, Calendar, Edit, Trash2, Plus } from "lucide-react";
+import { Search, Eye, Calendar, Edit, Trash2 } from "lucide-react";
 import { Link } from 'react-router-dom';
 import { createPageUrl } from "@/utils";
 import { format } from 'date-fns';

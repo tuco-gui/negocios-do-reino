@@ -4,7 +4,6 @@ import { useQuery } from '@tanstack/react-query';
 import { community } from '@/api/communityClient';
 import { motion } from 'framer-motion';
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import SpiritualLayout from "@/components/layout/SpiritualLayout";
 import { createPageUrl } from "@/utils";

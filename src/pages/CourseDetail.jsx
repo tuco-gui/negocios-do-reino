@@ -7,7 +7,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { 
   Play, 
@@ -16,11 +15,8 @@ import {
   BookOpen, 
   CheckCircle, 
   Lock,
-  Download,
   Heart,
   ArrowLeft,
-  Star,
-  Users,
   BarChart
 } from "lucide-react";
 import PageNavigation from "@/components/ui/PageNavigation";

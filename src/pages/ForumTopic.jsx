@@ -7,16 +7,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { 
   MessageSquare, 
   ArrowLeft,
   Pin,
   Lock,
   Eye,
-  Send,
-  Edit,
-  Trash2
+  Send
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import { format } from "date-fns";
