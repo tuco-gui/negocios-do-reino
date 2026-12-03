@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { community } from '@/api/communityClient';
+import BusinessLookup from '@/components/business/BusinessLookup';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -52,7 +53,8 @@ const states = [
   { value: 'PE', label: 'Pernambuco' },
   { value: 'CE', label: 'Ceará' },
   { value: 'DF', label: 'Distrito Federal' },
-  { value: 'GO', label: 'Goiás' }
+  { value: 'GO', label: 'Goiás' },
+  { value: 'AP', label: 'Amapá' }, { value: 'AM', label: 'Amazonas' }, { value: 'ES', label: 'Espírito Santo' }, { value: 'MA', label: 'Maranhão' }, { value: 'MT', label: 'Mato Grosso' }, { value: 'MS', label: 'Mato Grosso do Sul' }, { value: 'PA', label: 'Pará' }, { value: 'PB', label: 'Paraíba' }, { value: 'PI', label: 'Piauí' }, { value: 'RN', label: 'Rio Grande do Norte' }, { value: 'RO', label: 'Rondônia' }, { value: 'RR', label: 'Roraima' }, { value: 'SE', label: 'Sergipe' }, { value: 'TO', label: 'Tocantins' }
 ];
 
 export default function MyBusiness() {
@@ -223,6 +225,8 @@ export default function MyBusiness() {
             )}
           </div>
         </motion.div>
+
+        <BusinessLookup formData={formData} onImport={patch=>setFormData(prev=>({...prev,...patch}))} />
 
         {/* Status Card */}
         <motion.div
