@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Instagram, Youtube, Linkedin, Facebook, Heart } from "lucide-react";
+
 import { createPageUrl } from "@/utils";
 
 const footerLinks = {
@@ -14,6 +14,8 @@ const footerLinks = {
     { label: "Instituto", href: "Courses" },
     { label: "Empresas", href: "BusinessDirectory" },
     { label: "Fóruns", href: "Forums" },
+    { label: "Espiritual", href: "SpiritualHome" },
+    { label: "Blog", href: "Blog" },
   ],
   legal: [
     { label: "Termos de Uso", href: "Terms" },
@@ -22,12 +24,7 @@ const footerLinks = {
   ],
 };
 
-const socialLinks = [
-  { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Youtube, href: "#", label: "YouTube" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Facebook, href: "#", label: "Facebook" },
-];
+
 
 export default function PublicFooter() {
   return (
@@ -47,18 +44,7 @@ export default function PublicFooter() {
               Um ecossistema completo que une apoio espiritual, capacitação profissional 
               e networking com propósito para empreendedores cristãos.
             </p>
-            <div className="flex gap-4">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-amber-500 transition-colors"
-                  aria-label={social.label}
-                >
-                  <social.icon className="w-5 h-5" />
-                </a>
-              ))}
-            </div>
+            <Link to="/Contact" className="text-slate-300 underline underline-offset-4">Entre em contato com a comunidade</Link>
           </div>
 
           {/* Comunidade */}
@@ -115,11 +101,11 @@ export default function PublicFooter() {
 
         {/* Bottom */}
         <div className="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-slate-500 text-sm">
+          <p className="text-slate-300 text-sm">
             © {new Date().getFullYear()} Aliança Sobrenatural. Todos os direitos reservados.
           </p>
           <p className="text-slate-500 text-sm flex items-center gap-1">
-            Feito com <Heart className="w-4 h-4 text-red-500 fill-current" /> por empreendedores cristãos
+            <a href="https://figueiramarketing.com.br" target="_blank" rel="noopener noreferrer" className="hover:underline">Feito pela Figueira Marketing</a>
           </p>
         </div>
       </div>

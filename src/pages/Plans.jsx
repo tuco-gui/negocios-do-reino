@@ -11,7 +11,6 @@ import {
   X, 
   Crown, 
   Sparkles,
-  ArrowRight,
   HelpCircle
 } from "lucide-react";
 import {
@@ -46,8 +45,8 @@ const staticPlans = [
   },
   {
     name: "Premium",
-    price: "R$ 49,90",
-    period: "/mês",
+    price: "R$ 0,00",
+    period: "nesta fase",
     description: "Para quem quer acelerar o crescimento",
     features: [
       { text: "Catálogo de negócios completo", included: true },
@@ -60,23 +59,24 @@ const staticPlans = [
       { text: "Suporte prioritário", included: true },
       { text: "Acesso antecipado a novidades", included: true }
     ],
-    cta: "Assinar Premium",
-    popular: true
+    cta: "Consultar acesso Premium",
+    popular: true,
+    isPremium:true
   }
 ];
 
 const faqs = [
   {
-    question: "Posso cancelar a qualquer momento?",
-    answer: "Sim! Você pode cancelar sua assinatura a qualquer momento, sem multas ou taxas adicionais. O acesso continua até o final do período pago."
+    question: "Há cobrança nesta fase?",
+    answer: "Não. O plano gratuito e o Premium estão sem cobrança nesta fase. A disponibilidade dos recursos segue as permissões da sua conta."
   },
   {
     question: "Como funciona o selo de verificado?",
     answer: "Membros Premium podem solicitar a verificação do seu negócio. Nossa equipe analisa a documentação e, após aprovação, seu negócio recebe o selo de verificado no catálogo."
   },
   {
-    question: "Posso testar o Premium antes de assinar?",
-    answer: "Oferecemos 7 dias de teste grátis para novos membros. Você pode explorar todos os recursos Premium sem compromisso."
+    question: "Como solicitar acesso Premium?",
+    answer: "Entre em contato com a equipe para consultar as condições de acesso Premium."
   },
   {
     question: "Como funciona o destaque no catálogo?",
@@ -84,11 +84,11 @@ const faqs = [
   },
   {
     question: "Quais formas de pagamento são aceitas?",
-    answer: "Aceitamos cartão de crédito, débito, PIX e boleto bancário. O pagamento é processado de forma segura através de nossa plataforma parceira."
+    answer: "Não há pagamento nesta fase."
   },
   {
-    question: "Tenho desconto no plano anual?",
-    answer: "Sim! No plano anual você economiza o equivalente a 2 meses, pagando apenas R$ 497,90/ano (em vez de R$ 598,80)."
+    question: "Há cobrança anual?",
+    answer: "Não há cobrança anual nesta fase."
   }
 ];
 
@@ -100,11 +100,12 @@ export default function Plans() {
 
   const plans = dbPlans.length > 0 ? dbPlans.map(plan => ({
     name: plan.name,
-    price: `R$ ${plan.price.toFixed(2)}`,
-    period: plan.price === 0 ? 'para sempre' : '/mês',
+    price: Number(plan.price).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),
+    period: Number(plan.price)===0 ? (plan.slug==='premium'?'nesta fase':'para sempre') : '/mês',
+    isPremium: plan.slug==='premium',
     description: plan.description,
     features: (plan.features || []).map(f => ({ text: f, included: true })),
-    cta: plan.cta_text || 'Assinar Agora',
+    cta: plan.slug==='premium'?'Consultar acesso Premium':'Criar conta gratuita',
     popular: plan.is_featured,
     badge: plan.badge_text
   })) : staticPlans;
@@ -118,7 +119,7 @@ export default function Plans() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
@@ -144,7 +145,7 @@ export default function Plans() {
               {plans.map((plan, index) => (
                 <motion.div
                   key={plan.name}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -154,7 +155,7 @@ export default function Plans() {
                       <div className="absolute -top-4 left-1/2 -translate-x-1/2">
                         <Badge className="bg-amber-500 text-white border-0 px-4 py-1">
                           <Sparkles className="w-4 h-4 mr-1" />
-                          Mais Popular
+                          Destaque
                         </Badge>
                       </div>
                     )}
@@ -189,14 +190,14 @@ export default function Plans() {
                     </CardContent>
 
                     <CardFooter>
-                      <Link to={createPageUrl("Register")} className="w-full">
+                      <Link to={plan.isPremium?"/Contact":"/register"} className="w-full">
                         <Button 
                           className={`w-full ${plan.popular ? 'bg-amber-500 hover:bg-amber-600' : ''}`}
                           variant={plan.popular ? 'default' : 'outline'}
                           size="lg"
                         >
                           {plan.cta}
-                          <ArrowRight className="w-5 h-5 ml-2" />
+                          
                         </Button>
                       </Link>
                     </CardFooter>
@@ -258,7 +259,7 @@ export default function Plans() {
             <Link to={createPageUrl("Contact")}>
               <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10">
                 Falar com a Equipe
-                <ArrowRight className="w-5 h-5 ml-2" />
+                
               </Button>
             </Link>
           </div>

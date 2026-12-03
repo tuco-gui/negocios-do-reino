@@ -10,20 +10,12 @@ import { Label } from "@/components/ui/label";
 import { 
   Mail, 
   MessageSquare,
-  Send,
-  Instagram,
-  Youtube,
-  Linkedin,
   CheckCircle
 } from "lucide-react";
 import PublicHeader from "@/components/layout/PublicHeader";
 import PublicFooter from "@/components/layout/PublicFooter";
 
-const socialLinks = [
-  { icon: Instagram, href: "#", label: "Instagram", handle: "@conexaosobrenatural" },
-  { icon: Youtube, href: "#", label: "YouTube", handle: "Conexão Sobrenatural" },
-  { icon: Linkedin, href: "#", label: "LinkedIn", handle: "Conexão Sobrenatural" }
-];
+
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -58,7 +50,7 @@ export default function Contact() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
@@ -98,7 +90,7 @@ export default function Contact() {
                           Mensagem enviada!
                         </h3>
                         <p className="text-slate-500 mb-6">
-                          Obrigado pelo contato! Nossa equipe responderá em até 24 horas úteis.
+                          Obrigado pelo contato! Sua mensagem foi registrada.
                         </p>
                         <Button 
                           variant="outline"
@@ -166,7 +158,7 @@ export default function Contact() {
                         <Button 
                           type="submit" 
                           size="lg" 
-                          className="w-full bg-amber-500 hover:bg-amber-600"
+                          className="w-full bg-orange-700 hover:bg-orange-800 text-white"
                           disabled={isSubmitting}
                         >
                           {isSubmitting ? (
@@ -174,7 +166,7 @@ export default function Contact() {
                           ) : (
                             <>
                               Enviar Mensagem
-                              <Send className="w-5 h-5 ml-2" />
+                              
                             </>
                           )}
                         </Button>
@@ -194,13 +186,11 @@ export default function Contact() {
                       </div>
                       <div>
                         <h3 className="font-semibold text-slate-800">E-mail</h3>
-                        <a href="mailto:contato@conexaosobrenatural.com" className="text-amber-600 hover:underline">
-                          contato@conexaosobrenatural.com
-                        </a>
+                        <p className="text-slate-600 text-sm">Canal de atendimento pelo formulário</p>
                       </div>
                     </div>
                     <p className="text-slate-500 text-sm">
-                      Respondemos em até 24 horas úteis
+                      Utilize o formulário ao lado para entrar em contato.
                     </p>
                   </CardContent>
                 </Card>
@@ -213,18 +203,11 @@ export default function Contact() {
                       </div>
                       <div>
                         <h3 className="font-semibold text-slate-800">WhatsApp</h3>
-                        <a 
-                          href="https://wa.me/5511999999999" 
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-green-600 hover:underline"
-                        >
-                          (11) 99999-9999
-                        </a>
+                        <p className="text-slate-600 text-sm">Canal em definição</p>
                       </div>
                     </div>
                     <p className="text-slate-500 text-sm">
-                      Atendimento de seg. a sex., 9h às 18h
+                      Enquanto isso, envie sua mensagem pelo formulário.
                     </p>
                   </CardContent>
                 </Card>
@@ -232,25 +215,7 @@ export default function Contact() {
                 <Card className="border-0 shadow-lg">
                   <CardContent className="p-6">
                     <h3 className="font-semibold text-slate-800 mb-4">Redes Sociais</h3>
-                    <div className="space-y-4">
-                      {socialLinks.map((social) => (
-                        <a
-                          key={social.label}
-                          href={social.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-3 text-slate-600 hover:text-amber-600 transition-colors"
-                        >
-                          <div className="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center">
-                            <social.icon className="w-5 h-5" />
-                          </div>
-                          <div>
-                            <p className="font-medium">{social.label}</p>
-                            <p className="text-sm text-slate-400">{social.handle}</p>
-                          </div>
-                        </a>
-                      ))}
-                    </div>
+                    <p className="text-sm text-slate-600">Os canais oficiais serão divulgados assim que estiverem disponíveis.</p>
                   </CardContent>
                 </Card>
               </div>

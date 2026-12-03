@@ -1,13 +1,14 @@
 import React from 'react';
+import { BookOpen, Flame, Star } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { community } from '@/api/communityClient';
 import { Card } from "@/components/ui/card";
 import AchievementTooltip from "@/components/achievements/AchievementTooltip";
 
 const featuredAchievements = [
-  { type: 'first_devotional', icon: '📖', label: '1ª Leitura' },
-  { type: 'streak_7', icon: '🔥', label: '7 Dias' },
-  { type: 'streak_30', icon: '⭐', label: '30 Dias' }
+  { type: 'first_devotional', icon: BookOpen, label: '1ª Leitura' },
+  { type: 'streak_7', icon: Flame, label: '7 Dias' },
+  { type: 'streak_30', icon: Star, label: '30 Dias' }
 ];
 
 export default function SpiritualHomeAchievements({ userEmail }) {
@@ -31,7 +32,7 @@ export default function SpiritualHomeAchievements({ userEmail }) {
                 !unlocked ? 'opacity-50 grayscale' : ''
               }`}
             >
-              <div className="text-4xl mb-2">{achievement.icon}</div>
+              <achievement.icon className="w-8 h-8 text-orange-800 mb-2" strokeWidth={1.75}/>
               <p className="text-xs font-semibold text-slate-700 text-center">{achievement.label}</p>
             </Card>
           </AchievementTooltip>

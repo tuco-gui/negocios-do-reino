@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useQuery } from '@tanstack/react-query';
+import { community } from '@/api/communityClient';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -8,9 +10,8 @@ import {
   Target, 
   TrendingUp,
   CheckCircle,
-  Play,
   ChevronDown,
-  Zap
+  Zap, BookOpen, Building2, GraduationCap, MessageSquare, Compass, Users, HandHeart, Quote
 } from "lucide-react";
 import PublicHeader from "@/components/layout/PublicHeader";
 import PublicFooter from "@/components/layout/PublicFooter";
@@ -55,7 +56,7 @@ const steps = [
   {
     number: "02",
     title: "GESTÃO DE ELITE",
-    description: "Saia do amadorismo. Implemente ferramentas de gestão e escala que honram a Deus através da excelência."
+    description: "Desenvolva competências de gestão, planejamento e liderança com excelência."
   },
   {
     number: "03",
@@ -80,18 +81,18 @@ const ecosystem = [
   },
   {
     title: "AMBIENTE DE ACELERAÇÃO",
-    description: "Networking real em eventos e masterminds que geram resultados imediatos."
+    description: "Conexões entre membros, fóruns e oportunidades de troca de experiências."
   },
   {
     title: "PODER OPERACIONAL",
-    description: "Acesso a ferramentas e parcerias para otimizar seus processos e maximizar lucros."
+    description: "Conteúdos e conexões que ajudam a desenvolver sua empresa com responsabilidade."
   }
 ];
 
 const faqs = [
   {
     question: "O que exatamente é a Aliança? É uma igreja, um curso, um grupo de networking?",
-    answer: "A Aliança é um ecossistema completo para o empreendedor cristão. Pense em nós como a ponte que une todos esses aspectos. Oferecemos capacitação (Instituto), fortalecimento espiritual (Igreja), conexões de propósito (Comunidade) e ferramentas práticas (Soluções). Você não precisa mais buscar apoio em lugares separados, aqui você encontra tudo o que precisa para sua jornada de evangelização em um só lugar."
+    answer: "A Aliança reúne formação profissional, recursos espirituais, catálogo de empresas e fóruns. É uma comunidade online e não substitui sua igreja local."
   },
   {
     question: "A Aliança é apenas para um tipo específico de cristão ou denominação?",
@@ -99,7 +100,7 @@ const faqs = [
   },
   {
     question: "Qual o valor para fazer parte? Existe algum custo?",
-    answer: "Você pode começar gratuitamente e ter acesso ao catálogo de negócios. O plano Free permite publicar sua empresa e acessar conteúdos básicos. Para acesso completo aos cursos e recursos exclusivos, temos o plano Premium por R$ 49,90/mês."
+    answer: "Sim. Nesta fase, o plano gratuito e o Premium estão sem cobrança. Consulte a página de planos para conhecer os recursos e as condições de acesso."
   },
   {
     question: "Minha rotina é muito corrida. Terei tempo para participar e aproveitar a comunidade?",
@@ -115,43 +116,26 @@ const faqs = [
   },
   {
     question: "Ouvi dizer que o ecossistema ainda está em construção. O que eu ganho ao entrar agora?",
-    answer: "Você se torna pioneiro! Terá acesso antecipado aos recursos, poderá influenciar os próximos passos da plataforma e fazer parte desde o início de uma comunidade que está transformando o mercado. Além disso, já temos recursos funcionais: catálogo de negócios, cursos, devocionais e networking ativo."
+    answer: "Você pode explorar o catálogo de negócios, cursos, Bíblia, devocionais, planos de leitura e fóruns, e contribuir com sugestões para o desenvolvimento da comunidade."
   }
 ];
 
-const testimonials = [
-  {
-    name: "Reginaldo Bomfim",
-    quote: "A Aliança criou um espaço único onde posso ser transparente sobre os desafios do meu negócio sem medo de julgamento. Aqui encontrei pessoas que entendem a luta de empreender com fé, e isso gerou conexões verdadeiras que estão transformando não só minha empresa, mas toda minha jornada."
-  },
-  {
-    name: "Luiza Mendonça",
-    quote: "Ser pioneira nesse movimento é inspirador. Não estamos apenas consumindo conteúdo, estamos construindo algo maior juntos. Em poucos meses, já estabeleci parcerias estratégicas que vão impulsionar meu negócio, e sei que estamos apenas começando a transformar o mercado brasileiro."
-  },
-  {
-    name: "Calvin Golçal",
-    quote: "O que me atraiu na Aliança não foi apenas o que já existe, mas a visão do que vamos construir. Um ecossistema completo que une fé, negócios e propósito sob a luz da Palavra. Poder contribuir ativamente nessa construção me motiva todos os dias a continuar crescendo."
-  }
+const resources = [
+ { icon: GraduationCap, title: "Instituto", text: "Cursos e conteúdos para sua gestão.", to: "/Courses", cta: "Explorar cursos" },
+ { icon: Building2, title: "Empresas", text: "Conheça e divulgue negócios da comunidade.", to: "/BusinessDirectory", cta: "Ver catálogo" },
+ { icon: BookOpen, title: "Vida espiritual", text: "Bíblia, devocionais e planos de leitura.", to: "/SpiritualHome", cta: "Explorar conteúdos" },
+ { icon: MessageSquare, title: "Fóruns", text: "Troque experiências e aprenda com outros membros.", to: "/Forums", cta: "Conhecer fóruns" }
 ];
-
-const transformationStories = [
-  {
-    name: "SUZANA BITENCOURT",
-    category: "SOLUÇÕES EM RECURSOS HUMANOS",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=500&fit=crop&crop=face",
-    quote: "Quando abri minha agência de RH, tinha uma visão clara: fazer negócios de forma diferente. Mas o mercado sempre pressionava por atalhos que iam contra meus princípios cristãos.\n\nNa Aliança Sobrenatural, encontrei uma comunidade que não só valida, mas celebra meus valores. Conheci outros empreendedores enfrentando dilemas similares, e isso me deu força para manter minha integridade.\n\nHoje, minha empresa é referência em gestão humanizada e ética. Descobri que minha fé não é um obstáculo nos negócios - é meu maior diferencial competitivo."
-  },
-  {
-    name: "LUCAS FONSECA",
-    category: "SOLUÇÕES EM GESTÃO DE DADOS",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop&crop=face",
-    quote: "Por anos, construí minha empresa de análise de dados focado apenas em números e resultados. Tinha sucesso financeiro, mas sentia um vazio profundo por não conseguir viver minha fé no trabalho.\n\nAtravés da Aliança, aprendi estratégias práticas de liderança que integram princípios bíblicos à gestão moderna. Implementei mudanças na cultura da empresa, tornando-a mais humana e centrada em valores.\n\nO resultado? Minha equipe ficou mais engajada, a produtividade aumentou e os lucros cresceram. Não precisei escolher entre fé e negócios - aprendi a unir ambos com propósito e resultado."
-  }
+const journeys = [
+ { icon: Compass, title: "Propósito no trabalho", description: "Integre sua fé às decisões e à rotina da empresa, com responsabilidade e excelência." },
+ { icon: HandHeart, title: "Relacionamentos que edificam", description: "Aprenda com outras experiências, compartilhe conhecimento e construa conexões pautadas pela integridade." }
 ];
 
 export default function Home() {
+  const {data: articles=[], isLoading: articlesLoading}=useQuery({queryKey:['home-published-articles'],queryFn:()=>community.entities.Article.filter({is_published:true,is_approved:true},'-publish_date',4)});
+  const {data: testimonials=[]}=useQuery({queryKey:['home-approved-testimonials'],queryFn:()=>community.entities.Testimonial.filter({is_approved:true},'order',6)});
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white editorial-home">
       <PublicHeader />
 
       {/* Hero Section - Dark with video background effect */}
@@ -168,7 +152,7 @@ export default function Home() {
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
             initial={false}
-animate={{ opacity: 1, y: 0 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="max-w-5xl mx-auto text-center"
           >
@@ -179,18 +163,19 @@ animate={{ opacity: 1, y: 0 }}
             </h1>
             
             <p className="text-xl md:text-2xl text-slate-300 mb-10 font-light leading-relaxed">
-              O ecossistema onde a excelência do mercado encontra o poder do sobrenatural. 
+              Uma comunidade para empreendedores cristãos que desejam unir fé, excelência profissional e propósito. 
               <span className="block mt-2">
-                Ative seu governo, escale seu negócio e cumpra o seu chamado.
+                Explore gratuitamente os cursos, o catálogo de empresas e os conteúdos espirituais.
               </span>
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
               <Link to={createPageUrl("Register")}>
-                <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white px-10 py-6 text-lg font-semibold">
-                  QUERO MEU LUGAR NA ALIANÇA
+                <Button size="lg" className="bg-orange-700 hover:bg-orange-800 text-white px-6 py-6 text-base font-semibold">
+                  Criar minha conta gratuita
                 </Button>
               </Link>
+              <a href="#recursos" className="editorial-secondary-cta">Conhecer a comunidade</a>
             </div>
 
             <button 
@@ -203,30 +188,36 @@ animate={{ opacity: 1, y: 0 }}
         </div>
       </section>
 
-      {/* Section 2 - Orange background with founders */}
-      <section id="section-2" className="bg-orange-700 text-white py-20 lg:py-28">
+      <section id="recursos" className="editorial-resources py-12 lg:py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-8"><p className="editorial-kicker">Sua jornada começa aqui</p><h2 className="text-3xl md:text-4xl font-semibold text-slate-900">Explore a comunidade</h2><p className="text-slate-600 mt-3">Conheça as áreas abertas ao público antes de criar sua conta.</p></div>
+          <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">{resources.map(({icon:Icon,title,text,to,cta})=><Link to={to} key={to} className="editorial-resource"><div className="editorial-icon"><Icon size={26} strokeWidth={1.75}/></div><h3>{title}</h3><p>{text}</p><span>{cta}</span></Link>)}</div>
+        </div>
+      </section>
+      {/* Section 2 - propósito */}
+      <section id="section-2" className="bg-stone-100 text-slate-900 py-16 lg:py-24">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
               initial={false}
-whileInView={{ opacity: 1, x: 0 }}
+                whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
               <img 
                 src="https://images.unsplash.com/photo-1573164574511-73c773193279?w=600&h=700&fit=crop&crop=faces"
-                alt="Líderes da Aliança"
+                alt="Imagem ilustrativa de profissionais em reunião"
                 className="rounded-2xl shadow-2xl"
               />
             </motion.div>
 
             <motion.div
               initial={false}
-whileInView={{ opacity: 1, x: 0 }}
+                whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+              <h2 className="text-3xl md:text-4xl font-semibold mb-6 leading-tight">
                 VOCÊ NÃO NASCEU
                 <br />
                 PARA SE DIVIDIR.
@@ -236,7 +227,7 @@ whileInView={{ opacity: 1, x: 0 }}
                 <p className="leading-relaxed">
                   Chega de separar o domingo da segunda-feira. A{" "}
                   <strong>Aliança Sobrenatural integra sua fé à sua estratégia de gestão</strong>, 
-                  transformando lucro em ferramenta de impacto eterno.
+                  para que o trabalho e os negócios reflitam os valores que você pratica.
                 </p>
               </div>
             </motion.div>
@@ -252,7 +243,7 @@ whileInView={{ opacity: 1, x: 0 }}
               <motion.div
                 key={pillar.title}
                 initial={false}
-whileInView={{ opacity: 1, y: 0 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="text-center"
@@ -260,7 +251,7 @@ whileInView={{ opacity: 1, y: 0 }}
                 <div className={`w-16 h-16 rounded-xl bg-white/10 mx-auto mb-4 flex items-center justify-center border border-white/20`}>
                   <pillar.icon className="w-10 h-10" />
                 </div>
-                <h3 className="text-orange-500 font-bold text-xl mb-1">{pillar.title}</h3>
+                <h3 className="text-orange-300 font-semibold text-xl mb-1">{pillar.title}</h3>
                 <h4 className="text-white font-bold text-xl mb-3">{pillar.subtitle}</h4>
                 <p className="text-slate-300 text-sm leading-relaxed">
                   {pillar.description}
@@ -277,29 +268,17 @@ whileInView={{ opacity: 1, y: 0 }}
           <div className="text-center max-w-4xl mx-auto mb-16">
             <motion.div
               initial={false}
-whileInView={{ opacity: 1, y: 0 }}
+                whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-4xl md:text-5xl font-bold text-slate-800 mb-6">
+              <h2 className="text-3xl md:text-4xl font-semibold text-slate-800 mb-6">
                 POR QUE VOCÊ PRECISA DA{" "}
                 <span className="text-orange-500">ALIANÇA AGORA?</span>
               </h2>
               <p className="text-lg text-slate-600 mb-8">
-                Assista ao vídeo e venha descobrir como, juntos, podemos transformar o Brasil em 
-                um lugar ainda melhor para todos e para as futuras gerações!
+                Conheça os recursos que aproximam fé, trabalho e comunidade.
               </p>
-              <div className="aspect-video bg-slate-900 rounded-2xl overflow-hidden shadow-2xl relative group">
-                <img 
-                  src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1200&h=675&fit=crop"
-                  alt="Video thumbnail"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                  <div className="w-20 h-20 rounded-full bg-orange-500 flex items-center justify-center group-hover:scale-110 transition-transform cursor-pointer">
-                    <Play className="w-10 h-10 text-white ml-1" />
-                  </div>
-                </div>
-              </div>
+              <div className="editorial-video-intro"><div className="editorial-icon"><BookOpen size={30}/></div><h3 className="text-2xl font-semibold">Fé, negócios e propósito</h3><p className="text-slate-600 max-w-lg mx-auto">Entenda nossa missão, conheça os princípios e descubra como participar da comunidade.</p><Link to="/About" className="editorial-text-link">Conhecer nossa história</Link></div>
             </motion.div>
           </div>
         </div>
@@ -313,7 +292,7 @@ whileInView={{ opacity: 1, y: 0 }}
               <motion.div
                 key={step.number}
                 initial={false}
-whileInView={{ opacity: 1, y: 0 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
@@ -321,7 +300,7 @@ whileInView={{ opacity: 1, y: 0 }}
                   <CardContent className="p-6">
                     <div className="text-4xl font-semibold mb-4 text-orange-600">{step.number}</div>
                     <h3 className="text-xl font-bold mb-4 leading-tight">{step.title}</h3>
-                    <p className="text-sm leading-relaxed text-white/90">{step.description}</p>
+                    <p className="text-sm leading-relaxed text-slate-600">{step.description}</p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -334,7 +313,7 @@ whileInView={{ opacity: 1, y: 0 }}
       <section className="bg-slate-200 py-20">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-800 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold text-slate-800 mb-4">
               NOSSO SISTEMA DE SUPORTE 360º
             </h2>
           </div>
@@ -344,14 +323,14 @@ whileInView={{ opacity: 1, y: 0 }}
               <motion.div
                 key={item.title}
                 initial={false}
-whileInView={{ opacity: 1, y: 0 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
                 <Card className="border border-slate-700 bg-slate-900 text-white h-full">
                   <CardContent className="p-6">
                     <div className="h-1 w-12 bg-orange-500 mb-6 rounded-full" />
-                    <h3 className="text-xl font-bold mb-4 text-orange-500">{item.title}</h3>
+                    <h3 className="text-xl font-bold mb-4 text-orange-300">{item.title}</h3>
                     <p className="text-sm leading-relaxed text-slate-200">{item.description}</p>
                   </CardContent>
                 </Card>
@@ -365,7 +344,7 @@ whileInView={{ opacity: 1, y: 0 }}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-4xl mx-auto mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-800 mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold text-slate-800 mb-4">
               EXPLORE NOSSA BIBLIOTECA DE CONTEÚDO
             </h2>
             <p className="text-lg text-slate-600">
@@ -373,66 +352,14 @@ whileInView={{ opacity: 1, y: 0 }}
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                title: "EXCELÊNCIA TÉCNICA, TESTEMUNHO",
-                category: "Mentalidade e Mindset",
-                tag: "Mentalidade e Mindset",
-                description: "SEU TRABALHO É SUA PREGAÇÃO: COMO A EXCELÊNCIA SE TORNA SEU MAIOR TESTEMUNHO",
-                image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=500&fit=crop"
-              },
-              {
-                title: "AUTORIDADE PARA GOVERNAR",
-                category: "Mentalidade e Mindset",
-                tag: "Mentalidade e Mindset",
-                description: "COMO AVANÇAR SEU PODER EM CRISTO E SUA MAIOR VANTAGEM COMPETITIVA DO SEU NEGÓCIO",
-                image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400&h=500&fit=crop"
-              },
-              {
-                title: "\"Servo Bom e Fiel\"",
-                category: "Comportamento do Empreendedor",
-                tag: "Comportamento do Empreendedor",
-                description: "O SEGREDO DA PROSPERIDADE BÍBLICA: POR QUE DEUS COLOCA O EMPREENDEDOR FIEL \"SOBRE O MUITO\"?...",
-                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop"
-              },
-              {
-                title: "\"Porque Deus não é Deus de desordem...\"",
-                category: "Gestão e Liderança",
-                tag: "Gestão e Liderança",
-                description: "O MILAGRE NAS VENDAS NÃO VEIO? TALVEZ O PROBLEMA ESTEJA NA SUA AGENDA.",
-                image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&h=500&fit=crop"
-              }
-            ].map((article, index) => (
-              <motion.div
-                key={index}
-                initial={false}
-whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <Card className="border-0 shadow-lg overflow-hidden h-full group cursor-pointer hover:shadow-2xl transition-all">
-                  <div className="aspect-[3/4] overflow-hidden relative">
-                    <img 
-                      src={article.image}
-                      alt={article.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-6">
-                      <Badge className="bg-orange-500 text-white border-0 mb-3">{article.tag}</Badge>
-                      <h3 className="text-white font-bold text-lg mb-2">{article.title}</h3>
-                    </div>
-                  </div>
-                  <CardContent className="p-4 bg-slate-50">
-                    <p className="text-sm text-slate-700 leading-relaxed">
-                      {article.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {articles.map(article=><Link key={article.id} to={'/ArticleDetail?id='+encodeURIComponent(article.id)} className="editorial-article">
+              {article.cover_image?<img src={article.cover_image} alt="" className="w-full aspect-video object-cover" loading="eager"/>:<div className="editorial-article-placeholder"><BookOpen size={40}/></div>}
+              <div className="p-5"><p className="editorial-kicker">{article.category||'Artigos e insights'}</p><h3 className="text-xl font-semibold text-slate-900 mb-3">{article.title}</h3><p className="text-slate-600 line-clamp-3 text-sm">{article.excerpt||''}</p><span className="editorial-text-link">Ler artigo</span></div>
+            </Link>)}
           </div>
+          {!articles.length&&<p className="text-center text-slate-600">{articlesLoading?'Carregando artigos…':'Consulte o blog para acompanhar as publicações da comunidade.'}</p>}
+          <div className="text-center mt-8"><Link to="/Blog" className="editorial-primary-cta">Ver todos os artigos</Link></div>
         </div>
       </section>
 
@@ -441,7 +368,7 @@ whileInView={{ opacity: 1, y: 0 }}
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-4xl md:text-5xl font-bold text-slate-800 mb-4">
+              <h2 className="text-3xl md:text-4xl font-semibold text-slate-800 mb-4">
                 ESCLARECENDO A JORNADA
               </h2>
             </div>
@@ -451,7 +378,7 @@ whileInView={{ opacity: 1, y: 0 }}
                 <motion.div
                   key={index}
                   initial={false}
-whileInView={{ opacity: 1, y: 0 }}
+                whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.05 }}
                 >
@@ -480,88 +407,19 @@ whileInView={{ opacity: 1, y: 0 }}
         </div>
       </section>
 
-      {/* Testimonials - Light background */}
-      <section className="bg-stone-100 py-20">
+      {/* Testimonials */}
+      <section className="bg-stone-100 py-16 lg:py-20">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-800 mb-4">
-              O QUE FALAM SOBRE A ALIANÇA.CO
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {testimonials.map((testimonial, index) => (
-              <motion.div
-                key={index}
-                initial={false}
-whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <Card className="border border-slate-700 bg-slate-900 text-white h-full">
-                  <CardContent className="p-8">
-                    <h4 className="text-orange-500 font-bold text-lg mb-4 uppercase">{testimonial.name}</h4>
-                    <div className="mb-6">
-                      <svg className="w-12 h-12 text-orange-500" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                      </svg>
-                    </div>
-                    <p className="text-sm leading-relaxed text-slate-200">
-                      {testimonial.quote}
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
+          <div className="text-center max-w-3xl mx-auto mb-8"><h2 className="text-3xl md:text-4xl font-semibold text-slate-900 mb-3">O que falam sobre a Aliança</h2><p className="text-slate-600">Um espaço para experiências reais de quem participa da comunidade.</p></div>
+          {testimonials.length?<div className="grid md:grid-cols-3 gap-5">{testimonials.map(t=><Card key={t.id} className="border border-stone-200 bg-white shadow-sm"><CardContent className="p-6"><Quote className="w-7 h-7 text-orange-700 mb-4"/><p className="text-slate-700 leading-relaxed">{t.content}</p><h3 className="text-slate-900 font-semibold mt-5">{t.author_name||'Membro da comunidade'}</h3></CardContent></Card>)}</div>:<div className="max-w-xl mx-auto text-center rounded-2xl border border-stone-200 bg-white p-8"><MessageSquare className="w-8 h-8 text-orange-700 mx-auto mb-4"/><p className="text-slate-700">Os depoimentos serão publicados conforme forem recebidos e aprovados. Sua experiência pode ajudar outros empreendedores.</p><Link to="/Contact" className="editorial-text-link">Compartilhar minha experiência</Link></div>}
         </div>
       </section>
-
       {/* Transformation Stories */}
-      <section className="py-20 bg-white">
+      <section className="py-16 lg:py-20 bg-white">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-800 mb-4">
-              HISTÓRIAS DE <span className="text-orange-500">TRANSFORMAÇÃO</span>
-            </h2>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {transformationStories.map((story, index) => (
-              <motion.div
-                key={index}
-                initial={false}
-whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.2 }}
-              >
-                <Card className="border-0 shadow-xl overflow-hidden h-full">
-                  <div className="grid md:grid-cols-5">
-                    <div className="md:col-span-2 aspect-[3/4] md:aspect-auto">
-                      <img 
-                        src={story.image}
-                        alt={story.name}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="md:col-span-3 bg-gradient-to-br from-orange-500 to-orange-600 text-white p-8">
-                      <Badge className="bg-white/20 text-white border-0 mb-4">{story.category}</Badge>
-                      <h3 className="text-2xl font-bold mb-6">{story.name}</h3>
-                      <p className="text-sm leading-relaxed text-white/90 whitespace-pre-line">
-                        {story.quote}
-                      </p>
-                    </div>
-                  </div>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <p className="text-slate-500 italic">
-              Essas histórias representam a visão real para a transformação de centenas de empreendedores. A sua pode ser a próxima! *
-            </p>
-          </div>
+          <div className="text-center mb-8"><h2 className="text-3xl md:text-4xl font-semibold text-slate-900">Histórias de transformação</h2><p className="text-slate-600 mt-3">Inspiração para construir sua própria trajetória, com fé e integridade.</p></div>
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">{journeys.map(({icon:Icon,title,description})=><Card key={title} className="border border-stone-200 shadow-sm"><CardContent className="p-7 text-center"><div className="editorial-icon mx-auto"><Icon size={28}/></div><h3 className="text-xl font-semibold text-slate-900 mt-4 mb-3">{title}</h3><p className="text-slate-600">{description}</p></CardContent></Card>)}</div>
+          <div className="text-center mt-8"><Link to="/Contact" className="editorial-text-link">Conte sua história</Link></div>
         </div>
       </section>
 
@@ -579,10 +437,10 @@ whileInView={{ opacity: 1, y: 0 }}
           <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
             <motion.div
               initial={false}
-whileInView={{ opacity: 1, x: 0 }}
+                whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+              <h2 className="text-3xl md:text-4xl font-semibold mb-6 leading-tight">
                 ESTE É O SEU CHAMADO.
                 <br />
                 <span className="text-orange-500">DÊ O PRÓXIMO PASSO.</span>
@@ -594,9 +452,9 @@ whileInView={{ opacity: 1, x: 0 }}
 
               <ul className="space-y-4 mb-10">
                 {[
-                  "Acesso Exclusivo: Entre no movimento que está redesenhando o empreendedorismo cristão no Brasil.",
-                  "Proximidade: Networking direto no WhatsApp com quem já chegou onde você quer chegar.",
-                  "Bônus: Comece hoje com o guia prático para alinhar seu propósito à sua empresa."
+                  "Acesso à comunidade e aos conteúdos disponíveis.",
+                  "Conexões: conheça empresas e participe dos fóruns com sua conta.",
+                  "Desenvolvimento: explore cursos, artigos e recursos espirituais."
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-3 text-slate-200">
                     <div className="w-6 h-6 rounded-full bg-orange-500 flex items-center justify-center flex-shrink-0 mt-1">
@@ -609,14 +467,14 @@ whileInView={{ opacity: 1, x: 0 }}
 
               <Link to={createPageUrl("Register")}>
                 <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white px-10 py-6 text-lg font-semibold">
-                  SIM, QUERO SER PARTE DA ALIANÇA
+                  Criar minha conta gratuita
                 </Button>
               </Link>
             </motion.div>
 
             <motion.div
               initial={false}
-whileInView={{ opacity: 1, x: 0 }}
+                whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
               className="relative"

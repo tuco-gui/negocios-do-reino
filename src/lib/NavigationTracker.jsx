@@ -31,6 +31,8 @@ export default function NavigationTracker() {
             pageName = matchedKey || null;
         }
 
+        const publicTitles={Home:'Fé, negócios e propósito',About:'Sobre a comunidade',Courses:'Instituto e cursos',BusinessDirectory:'Catálogo de negócios',SpiritualHome:'Vida espiritual',Bible:'Bíblia',PublicAnnotations:'Anotações públicas',DevotionalPlans:'Planos devocionais',Forums:'Fóruns',Blog:'Artigos e insights',Contact:'Contato',Plans:'Planos'};
+        document.title=(publicTitles[pageName]||'Comunidade')+' | Aliança Sobrenatural';
         if (isAuthenticated && pageName) {
             community.appLogs.logUserInApp(pageName).catch(() => {
                 // Silently fail - logging shouldn't break the app

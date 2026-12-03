@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Calendar, BookOpen, User, Search } from "lucide-react";
+import { Calendar, BookOpen, User, Search, HandHeart, MessageSquareText } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { createPageUrl } from "@/utils";
@@ -67,7 +67,7 @@ export default function SpiritualHome() {
         <div className="mb-6 flex items-center justify-between">
           <div>
             <h1 className="text-xl font-bold text-slate-800 mb-1">
-              Bom dia, {user?.full_name?.split(' ')[0] || 'Visitante'}
+              Olá, {user?.full_name?.split(' ')[0] || 'visitante'}
             </h1>
             <p className="text-slate-600 text-sm">
               {format(new Date(), "EEEE, d 'de' MMMM", { locale: ptBR })}
@@ -91,7 +91,7 @@ export default function SpiritualHome() {
         {/* Versículo do Dia / Devocional do Dia */}
         {devotionalLoading ? (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             className="mb-6"
           >
@@ -113,7 +113,7 @@ export default function SpiritualHome() {
           </motion.div>
         ) : todayDevotional ? (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             className="mb-6"
           >
@@ -125,24 +125,17 @@ export default function SpiritualHome() {
                   <p className="text-base leading-relaxed mb-6 italic">
                     "{todayDevotional.bible_verse?.substring(0, 150)}..."
                   </p>
-                  <div className="flex items-center justify-between text-sm">
-                    <div className="flex items-center gap-4">
-                      <span className="flex items-center gap-1">❤️ 556,8 mil</span>
-                      <span className="flex items-center gap-1">💬 8.332</span>
-                      <span className="flex items-center gap-1">📤 182,7 mil</span>
-                    </div>
-                    <span>•••</span>
-                  </div>
+                  <span className="text-sm font-medium">Ler devocional completo</span>
                 </CardContent>
               </Link>
             </Card>
           </motion.div>
-        ) : null}
+        ) : <Card className="mb-6 border-stone-200"><CardContent className="p-6"><h2 className="font-semibold text-slate-900 mb-2">Leitura e reflexão</h2><p className="text-slate-600 text-sm mb-4">Explore os devocionais disponíveis na biblioteca.</p><Link className="editorial-text-link" to="/SpiritualLibrary">Ver biblioteca</Link></CardContent></Card>}
 
         {/* Leitura Guiada (User Plans) */}
         {plansLoading ? (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
             className="mb-6"
@@ -161,7 +154,7 @@ export default function SpiritualHome() {
           </motion.div>
         ) : userPlans.length > 0 ? (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
             className="mb-6"
@@ -180,7 +173,7 @@ export default function SpiritualHome() {
                     alt="Leitura"
                     className="w-16 h-16 rounded-lg object-cover"
                   />
-                  <Button variant="ghost" className="text-slate-600">Ver plano</Button>
+                  <Link to="/DevotionalPlans" className="editorial-text-link">Ver planos</Link>
                 </div>
               </CardContent>
             </Card>
@@ -189,7 +182,7 @@ export default function SpiritualHome() {
 
         {/* Oração Guiada */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
           className="mb-6"
@@ -198,12 +191,12 @@ export default function SpiritualHome() {
           <Card className="bg-white border-0 shadow-sm">
             <CardContent className="p-4">
               <h3 className="font-bold text-slate-800 mb-2">Separe um tempo para Deus hoje.</h3>
-              <p className="text-sm text-slate-600 mb-2">▶ 4–6 minutos</p>
+              <p className="text-sm text-slate-600 mb-2">Um momento de reflexão</p>
               <div className="flex items-center gap-3 mt-4">
                 <div className="w-16 h-16 rounded-lg bg-orange-200 flex items-center justify-center">
-                  <span className="text-2xl">🙏</span>
+                  <HandHeart className="w-8 h-8 text-orange-800"/>
                 </div>
-                <Button variant="ghost" className="text-slate-600">Iniciar</Button>
+                <Link to="/DevotionalPlans" className="editorial-text-link">Explorar planos de leitura</Link>
               </div>
             </CardContent>
           </Card>
@@ -211,7 +204,7 @@ export default function SpiritualHome() {
 
         {/* Medalhas (Gamification) */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
           className="mb-6"
@@ -229,36 +222,36 @@ export default function SpiritualHome() {
 
         {/* Links Rápidos para Sub-seções */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
           className="mb-6"
         >
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <Link to={createPageUrl("Bible")}>
-              <Card className="hover:shadow-lg transition-shadow border-0 bg-gradient-to-br from-blue-500 to-blue-600">
+              <Card className="hover:shadow-lg transition-shadow border-0 bg-white border border-stone-200">
                 <CardContent className="p-6 text-center">
-                  <BookOpen className="w-8 h-8 text-white mx-auto mb-2" />
-                  <h3 className="font-semibold text-white text-sm">Bíblia</h3>
+                  <BookOpen className="w-8 h-8 text-orange-800 mx-auto mb-2" />
+                  <h3 className="font-semibold text-slate-800 text-sm">Bíblia</h3>
                 </CardContent>
               </Card>
             </Link>
             <Link to={createPageUrl("DevotionalPlans")}>
-              <Card className="hover:shadow-lg transition-shadow border-0 bg-gradient-to-br from-purple-500 to-purple-600">
+              <Card className="hover:shadow-lg transition-shadow border-0 bg-white border border-stone-200">
                 <CardContent className="p-6 text-center">
-                  <Calendar className="w-8 h-8 text-white mx-auto mb-2" />
-                  <h3 className="font-semibold text-white text-sm">Planos</h3>
+                  <Calendar className="w-8 h-8 text-orange-800 mx-auto mb-2" />
+                  <h3 className="font-semibold text-slate-800 text-sm">Planos</h3>
                 </CardContent>
               </Card>
             </Link>
             <Link to={createPageUrl("SpiritualDiscover")}>
-              <Card className="hover:shadow-lg transition-shadow border-0 bg-gradient-to-br from-orange-500 to-orange-600">
+              <Card className="hover:shadow-lg transition-shadow border-0 bg-white border border-stone-200">
                 <CardContent className="p-6 text-center">
-                  <Search className="w-8 h-8 text-white mx-auto mb-2" />
-                  <h3 className="font-semibold text-white text-sm">Descobrir</h3>
+                  <Search className="w-8 h-8 text-orange-800 mx-auto mb-2" />
+                  <h3 className="font-semibold text-slate-800 text-sm">Descobrir</h3>
                 </CardContent>
               </Card>
-            </Link>
+            </Link><Link to="/PublicAnnotations"><Card className="bg-white border border-stone-200 hover:shadow-md"><CardContent className="p-6 text-center"><MessageSquareText className="w-8 h-8 text-orange-800 mx-auto mb-2"/><h3 className="font-semibold text-slate-800 text-sm">Anotações públicas</h3></CardContent></Card></Link>
           </div>
         </motion.div>
       </div>
