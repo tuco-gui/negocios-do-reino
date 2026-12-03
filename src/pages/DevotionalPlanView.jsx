@@ -108,6 +108,7 @@ export default function DevotionalPlanView() {
   });
 
   const handleComplete = () => {
+    if(!user){community.auth.redirectToLogin(window.location.href);return;}
     completeDayMutation.mutate();
   };
 

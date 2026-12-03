@@ -52,6 +52,7 @@ export default function Forums() {
   const { data: allTopics = [] } = useQuery({
     queryKey: ['allTopics'],
     queryFn: () => community.entities.ForumTopic.list('-updated_date', 100),
+    enabled: !!user,
   });
 
   const getForumTopics = (forumId) => {
@@ -124,11 +125,11 @@ export default function Forums() {
                         <div className="flex gap-6 text-sm text-slate-500 mb-4">
                           <span className="flex items-center gap-1">
                             <MessageSquare className="w-4 h-4" />
-                            {topics.length} tópicos
+                            {user ? topics.length+" tópicos" : "Participe com sua conta gratuita"}
                           </span>
                           <span className="flex items-center gap-1">
                             <Eye className="w-4 h-4" />
-                            {topics.reduce((sum, t) => sum + (t.views_count || 0), 0)} visualizações
+                            {user ? topics.reduce((sum, t) => sum + (t.views_count || 0), 0)+" visualizações" : ""}
                           </span>
                         </div>
 

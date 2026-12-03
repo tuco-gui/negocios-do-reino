@@ -87,6 +87,7 @@ export default function DevotionalPlanDetail() {
   });
 
   const handleStartPlan = () => {
+    if(!user){community.auth.redirectToLogin(window.location.href);return;}
     startPlanMutation.mutate();
   };
 

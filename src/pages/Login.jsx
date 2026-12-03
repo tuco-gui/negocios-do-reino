@@ -4,18 +4,19 @@ import {Button} from '@/components/ui/button';
 import {Input} from '@/components/ui/input';
 import Logo from '@/components/ui/Logo';
 export default function Login(){
- const [mode,setMode]=useState('login'),[email,setEmail]=useState(''),[name,setName]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('');
+ const [mode,setMode]=useState(location.pathname.toLowerCase()==='/register'?'register':'login'),[email,setEmail]=useState(''),[name,setName]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('');
  const from=safeReturn(new URLSearchParams(location.search).get('from'));
  useEffect(()=>{const {data:{subscription}}=supabase.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY')setMode('recovery');else if(event==='SIGNED_IN'&&session&&!location.hash.includes('type=recovery')&&!new URLSearchParams(location.search).has('recover'))location.replace(from)});return()=>subscription.unsubscribe()},[from]);
  const submit=async(e)=>{e.preventDefault();setBusy(true);setMessage('');setError('');try{
  let r;
  if(mode==='login'){r=await supabase.auth.signInWithPassword({email,password});if(!r.error)location.replace(from)}
  else if(mode==='register'){r=await supabase.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:location.origin+'/login'}});if(!r.error)setMessage('Confira sua caixa de entrada para confirmar o cadastro.')}
- else if(mode==='reset'){r=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/login?recover=1'});if(!r.error)setMessage('Confira seu e-mail para redefinir a senha.')}
+ else if(mode==='reset'){r=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/login?recover=1'});if(!r.error)setMessage('Se houver uma conta ativa, enviaremos as instruções de recuperação.')}
  else {r=await supabase.auth.updateUser({password});if(!r.error)location.replace('/Dashboard')}
  if(r?.error)throw r.error;
  }catch(err){setError(err.message)}finally{setBusy(false)}};
  const recover=new URLSearchParams(location.search).has('recover');
+ useEffect(()=>{const params=new URLSearchParams(location.search);const token_hash=params.get('token_hash');const type=params.get('type');if(!token_hash||!['invite','recovery','email'].includes(type))return;setBusy(true);supabase.auth.verifyOtp({token_hash,type}).then(({error})=>{if(error){setError('Link inválido ou expirado. Solicite um novo acesso.');setMode('login')}else{history.replaceState(null,'','/login?recover=1');setMode('recovery');setMessage('Conta validada. Defina sua senha.')}}).finally(()=>setBusy(false))},[]);
  useEffect(()=>{if(recover)setMode('recovery')},[recover]);
  return <main className="min-h-screen flex items-center justify-center bg-slate-50 px-4"><div className="w-full max-w-md"><div className="flex justify-center mb-8"><a href="/"><Logo className="h-20"/></a></div><div className="rounded-2xl bg-white shadow-lg border p-8"><h1 className="text-2xl font-bold text-slate-800 mb-2">{mode==='register'?'Criar conta':mode==='reset'?'Recuperar senha':mode==='recovery'?'Definir nova senha':'Entrar na comunidade'}</h1><p className="text-sm text-slate-500 mb-6">Conexão Sobrenatural</p><form onSubmit={submit} className="space-y-4">
  {mode==='register'&&<Input aria-label="Nome completo" placeholder="Nome completo" required value={name} onChange={e=>setName(e.target.value)}/>}

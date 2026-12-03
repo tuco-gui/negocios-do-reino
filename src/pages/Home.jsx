@@ -155,7 +155,7 @@ export default function Home() {
       <PublicHeader />
 
       {/* Hero Section - Dark with video background effect */}
-      <section className="relative overflow-hidden bg-slate-900 text-white min-h-[90vh] flex items-center">
+      <section className="relative overflow-hidden bg-slate-900 text-white min-h-[78vh] flex items-center site-hero">
         <div className="absolute inset-0">
           <img 
             src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1920&h=1080&fit=crop"
@@ -170,9 +170,9 @@ export default function Home() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="max-w-4xl mx-auto text-center"
+            className="max-w-5xl mx-auto text-center"
           >
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.06] mb-6">
               <span className="text-orange-500">NEGÓCIOS QUE PROSPERAM.</span>
               <br />
               REINO QUE AVANÇA.
@@ -204,7 +204,7 @@ export default function Home() {
       </section>
 
       {/* Section 2 - Orange background with founders */}
-      <section id="section-2" className="bg-gradient-to-br from-orange-500 to-orange-600 text-white py-20 lg:py-32">
+      <section id="section-2" className="bg-orange-700 text-white py-20 lg:py-28">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -257,7 +257,7 @@ export default function Home() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="text-center"
               >
-                <div className={`w-20 h-20 rounded-full bg-gradient-to-br ${pillar.color} mx-auto mb-4 flex items-center justify-center border-4 border-white/10`}>
+                <div className={`w-16 h-16 rounded-xl bg-white/10 mx-auto mb-4 flex items-center justify-center border border-white/20`}>
                   <pillar.icon className="w-10 h-10" />
                 </div>
                 <h3 className="text-orange-500 font-bold text-xl mb-1">{pillar.title}</h3>
@@ -317,9 +317,9 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
-                <Card className="border-0 bg-gradient-to-br from-orange-500 to-orange-600 text-white h-full">
+                <Card className="border border-stone-200 bg-white text-slate-800 h-full shadow-sm">
                   <CardContent className="p-6">
-                    <div className="text-4xl font-bold mb-4 opacity-50">{step.number}</div>
+                    <div className="text-4xl font-semibold mb-4 text-orange-600">{step.number}</div>
                     <h3 className="text-xl font-bold mb-4 leading-tight">{step.title}</h3>
                     <p className="text-sm leading-relaxed text-white/90">{step.description}</p>
                   </CardContent>
@@ -348,9 +348,9 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
-                <Card className="border-0 bg-gradient-to-br from-teal-900 to-slate-900 text-white h-full">
+                <Card className="border border-slate-700 bg-slate-900 text-white h-full">
                   <CardContent className="p-6">
-                    <div className="h-2 w-full bg-orange-500 mb-4 rounded-full" />
+                    <div className="h-1 w-12 bg-orange-500 mb-6 rounded-full" />
                     <h3 className="text-xl font-bold mb-4 text-orange-500">{item.title}</h3>
                     <p className="text-sm leading-relaxed text-slate-200">{item.description}</p>
                   </CardContent>
@@ -481,7 +481,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials - Orange background */}
-      <section className="bg-gradient-to-br from-orange-500 to-orange-600 py-20">
+      <section className="bg-stone-100 py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
@@ -498,7 +498,7 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
-                <Card className="border-0 bg-gradient-to-br from-teal-900 to-slate-900 text-white h-full">
+                <Card className="border border-slate-700 bg-slate-900 text-white h-full">
                   <CardContent className="p-8">
                     <h4 className="text-orange-500 font-bold text-lg mb-4 uppercase">{testimonial.name}</h4>
                     <div className="mb-6">

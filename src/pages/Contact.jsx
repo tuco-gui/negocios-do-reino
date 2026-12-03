@@ -1,3 +1,4 @@
+import { supabase } from '@/api/communityClient';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from "@/components/ui/button";
@@ -38,11 +39,7 @@ export default function Contact() {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simular envio
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    setIsSubmitting(false);
-    setIsSubmitted(true);
+    try {const {error}=await supabase.from("ContactMessage").insert({name:formData.name.trim(),email:formData.email.trim(),subject:formData.subject.trim(),message:formData.message.trim()});if(error)throw error;setIsSubmitted(true);}catch(error){alert("Não foi possível enviar sua mensagem. Confira os dados e tente novamente.");}finally{setIsSubmitting(false);}
   };
 
   const handleChange = (e) => {

@@ -67,6 +67,7 @@ export default function DevotionalDetail() {
   };
 
   const handleComplete = async () => {
+    if(!user){community.auth.redirectToLogin(window.location.href);return;}
     setCompleted(true);
     // Registrar leitura e atualizar streak/conquistas
     if (user?.email) {

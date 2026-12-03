@@ -48,7 +48,8 @@ export default function Courses() {
 
   useEffect(() => {
     const loadUser = async () => {
-      const userData = await community.auth.me();
+      const userData = await community.auth.me().catch(()=>null);
+      if(!userData)return;
       setUser(userData);
       
       const profiles = await community.entities.UserProfile.filter({ user_email: userData.email });

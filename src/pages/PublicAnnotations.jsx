@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { community } from '@/api/communityClient';
+import { supabase } from '@/api/communityClient';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -90,7 +90,7 @@ export default function PublicAnnotations() {
 
   const { data: annotations = [], isLoading } = useQuery({
     queryKey: ['publicAnnotations'],
-    queryFn: () => community.entities.BibleAnnotation.filter({ is_public: true }, '-created_date', 100)
+    queryFn: async () => {const {data,error}=await supabase.rpc('public_bible_notes');if(error)throw error;return data||[];}
   });
 
   const filteredAnnotations = annotations.filter(annotation => {

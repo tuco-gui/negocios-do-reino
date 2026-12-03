@@ -48,7 +48,7 @@ export default function PublicHeader() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white/80 backdrop-blur-lg">
+    <header className="site-header sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur-lg">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           <Link to={createPageUrl("Home")} className="flex items-center">
@@ -56,7 +56,7 @@ export default function PublicHeader() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden xl:flex items-center gap-5">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -69,7 +69,7 @@ export default function PublicHeader() {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden xl:flex items-center gap-3">
             {!isLoading && (
               user ? (
                 <>
@@ -123,7 +123,7 @@ export default function PublicHeader() {
                   </Button>
                   <Button 
                     className="bg-orange-500 hover:bg-orange-600 text-white"
-                    onClick={() => community.auth.redirectToLogin()}
+                    onClick={() => window.location.assign("/register?from="+encodeURIComponent(location.pathname+location.search))}
                   >
                     <UserPlus className="w-4 h-4 mr-2" />
                     Criar Conta
@@ -135,7 +135,7 @@ export default function PublicHeader() {
 
           {/* Mobile Menu */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild className="lg:hidden">
+            <SheetTrigger asChild className="xl:hidden">
               <Button variant="ghost" size="icon">
                 <Menu className="w-5 h-5" />
               </Button>
@@ -175,7 +175,7 @@ export default function PublicHeader() {
                     className="w-full bg-orange-500 hover:bg-orange-600 text-white"
                     onClick={() => {
                       setIsOpen(false);
-                      community.auth.redirectToLogin();
+                      window.location.assign("/register?from="+encodeURIComponent(location.pathname+location.search));
                     }}
                   >
                     <UserPlus className="w-4 h-4 mr-2" />

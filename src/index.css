@@ -86,3 +86,20 @@
     @apply bg-background text-foreground;
   }
 }
+/* Figueira Creative — linguagem editorial, superfícies discretas e ícones lineares. */
+@layer base {
+ body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; }
+ h1,h2,h3 { letter-spacing: -0.025em; }
+ :focus-visible { outline: 2px solid #b45309; outline-offset: 3px; }
+}
+.site-header { border-color:#e7e5e4; }
+.site-header nav a { white-space:nowrap; }
+.site-hero { isolation:isolate; }
+.guest-experience > div.min-h-screen { min-height: 55vh; }
+.guest-notice { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 1.25rem; background:#fff; border:1px solid #e7e5e4; border-radius:12px; color:#292524; }
+.guest-notice strong { font-size:1rem; font-weight:650; }
+.guest-notice p { margin-top:.25rem; font-size:.875rem; color:#57534e; }
+.guest-cta { display:inline-flex; justify-content:center; align-items:center; background:#b45309; color:#fff; border-radius:8px; padding:.7rem 1rem; font-size:.875rem; font-weight:600; white-space:nowrap; transition:background .18s; }
+.guest-cta:hover { background:#92400e; }
+@media(max-width:640px){ .guest-notice { align-items:stretch; flex-direction:column; } }
+@media(prefers-reduced-motion:reduce){ *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }

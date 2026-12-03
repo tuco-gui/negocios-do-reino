@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { community } from '@/api/communityClient';
+import { community, supabase } from '@/api/communityClient';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { Card, CardContent } from "@/components/ui/card";
@@ -49,7 +49,8 @@ export default function CourseDetail() {
 
   useEffect(() => {
     const loadUser = async () => {
-      const userData = await community.auth.me();
+      const userData = await community.auth.me().catch(()=>null);
+      if(!userData)return;
       setUser(userData);
       
       const profiles = await community.entities.UserProfile.filter({ user_email: userData.email });
@@ -71,7 +72,7 @@ export default function CourseDetail() {
 
   const { data: lessons = [], isLoading: lessonsLoading } = useQuery({
     queryKey: ['lessons', courseId],
-    queryFn: () => community.entities.Lesson.filter({ course_id: courseId }, 'order'),
+    queryFn: async () => {const {data,error}=await supabase.rpc('public_course_lessons',{course:courseId});if(error)throw error;return data||[];},
     enabled: !!courseId
   });
 
@@ -129,6 +130,7 @@ export default function CourseDetail() {
   
   // Verificar acesso por plano
   const hasAccessByPlan = () => {
+    if (user?.role === 'admin') return true;
     if (course?.is_free) return true;
     if (!userPlan) return false;
     
@@ -417,7 +419,7 @@ export default function CourseDetail() {
                   )}
 
                   {/* Actions */}
-                  {hasAccess ? (
+                  {!user ? (<Button className="w-full bg-amber-500 hover:bg-amber-600" onClick={()=>community.auth.redirectToLogin(window.location.href)}>Entre ou cadastre-se para começar</Button>) : hasAccess ? (
                     isEnrolled ? (
                       <Link to={createPageUrl(`Lesson?courseId=${courseId}&lessonId=${enrollment.last_lesson_id || lessons[0]?.id}`)}>
                         <Button className="w-full bg-amber-500 hover:bg-amber-600">

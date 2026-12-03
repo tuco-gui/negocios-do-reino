@@ -155,9 +155,7 @@ export default function Bible() {
   const { data: annotations } = useQuery({
     queryKey: ['bibleAnnotations', selectedBookId, selectedChapter, user?.email],
     queryFn: async () => {
-      if (!user?.email) {
-        return { myAnnotations: [], publicAnnotations: [] };
-      }
+      if (!user?.email) {const {data,error}=await supabase.rpc('public_bible_notes',{book:selectedBookId,chapter:selectedChapter});if(error)throw error;return {myAnnotations:[],publicAnnotations:data||[]};}
       
       const myAnnotations = await community.entities.BibleAnnotation.filter({
         user_email: user.email,
@@ -180,7 +178,7 @@ export default function Bible() {
         publicAnnotations: othersPublicAnnotations
       };
     },
-    enabled: !!user?.email && !!selectedBookId && !!selectedChapter,
+    enabled: !!selectedBookId && !!selectedChapter,
     staleTime: 60000
   });
 
@@ -199,7 +197,7 @@ export default function Bible() {
         `/api/bible?version=${version}&book=${bookAbbrev}&chapter=${selectedChapter}`,
         {
           headers: {
-            'Authorization': `Bearer ${token}`
+            ...(token ? {'Authorization': `Bearer ${token}`} : {})
           }
         }
       );
@@ -391,6 +389,7 @@ export default function Bible() {
   };
 
   const handleHighlight = (color) => {
+    if(!user){community.auth.redirectToLogin(window.location.href);return;}
     const newHighlights = { ...highlights };
     selectedVersesForActions.forEach(verseNumber => {
       const key = `${selectedBookId}-${selectedChapter}-${verseNumber}`;
@@ -418,6 +417,7 @@ export default function Bible() {
   };
 
   const handleAnnotate = () => {
+    if(!user){community.auth.redirectToLogin(window.location.href);return;}
     setAnnotationToEdit(null);
     setShowAnnotationModal(true);
   };

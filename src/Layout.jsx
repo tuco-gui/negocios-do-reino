@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { community } from '@/api/communityClient';
 import { useQuery } from '@tanstack/react-query';
+import PublicHeader from "@/components/layout/PublicHeader";
+import PublicFooter from "@/components/layout/PublicFooter";
+import { Link } from "react-router-dom";
 import DashboardSidebar from "@/components/layout/DashboardSidebar";
 import { Button } from "@/components/ui/button";
 import { Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 // Pages that don't need the dashboard layout
+const guestPages = new Set(['Courses','CourseDetail','Spiritual','SpiritualHome','SpiritualDiscover','SpiritualLibrary','SpiritualVideos','Bible','PublicAnnotations','DevotionalDetail','DevotionalPlans','DevotionalPlanDetail','DevotionalPlanView','ApostleWord','Forums']);
 const publicPages = [
   'Home', 'About', 'HowItWorks', 'Plans', 'Contact', 
   'Terms', 'Privacy', 'CommunityGuidelines',
@@ -83,8 +87,11 @@ export default function Layout({ children, currentPageName }) {
     );
   }
 
+  if (!user && guestPages.has(currentPageName)) {
+    return <div className="min-h-screen guest-experience bg-stone-50"><PublicHeader/><div className="max-w-7xl mx-auto px-4 pt-4"><div className="guest-notice"><div><strong>Explore a comunidade</strong><p>Conheça o conteúdo gratuitamente. Crie sua conta para participar e salvar seu progresso.</p></div><Link to={'/register?from='+encodeURIComponent(window.location.pathname+window.location.search)} className="guest-cta">Criar conta gratuita</Link></div></div>{children}<PublicFooter/></div>;
+  }
   if (!user) {
-    return <div className="min-h-screen flex items-center justify-center"><Button onClick={() => community.auth.redirectToLogin(window.location.href)}>Entrar na comunidade</Button></div>;
+    return <div className="min-h-screen bg-stone-50"><PublicHeader/><main className="max-w-xl mx-auto px-6 py-24 text-center"><h1 className="text-3xl font-bold mb-4">Participe da comunidade</h1><p className="text-slate-600 mb-8">Crie uma conta gratuita ou entre para acessar esta área e interagir com outros membros.</p><div className="flex flex-wrap gap-3 justify-center"><Link to={"/register?from="+encodeURIComponent(window.location.pathname+window.location.search)} className="guest-cta">Criar conta gratuita</Link><Button variant="outline" onClick={() => community.auth.redirectToLogin(window.location.href)}>Já tenho conta</Button></div></main><PublicFooter/></div>;
   }
   // Dashboard layout for authenticated pages
   return (
