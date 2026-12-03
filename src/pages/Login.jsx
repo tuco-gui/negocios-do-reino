@@ -9,12 +9,12 @@ export default function Login(){
  useEffect(()=>{const {data:{subscription}}=supabase.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY')setMode('recovery');else if(event==='SIGNED_IN'&&session&&!location.hash.includes('type=recovery')&&!new URLSearchParams(location.search).has('recover'))location.replace(from)});return()=>subscription.unsubscribe()},[from]);
  const submit=async(e)=>{e.preventDefault();setBusy(true);setMessage('');setError('');try{
  let r;
- if(mode==='login'){r=await supabase.auth.signInWithPassword({email,password});if(!r.error)location.replace(from)}
- else if(mode==='register'){r=await supabase.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:location.origin+'/login'}});if(!r.error)setMessage('Confira sua caixa de entrada para confirmar o cadastro.')}
- else if(mode==='reset'){r=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/login?recover=1'});if(!r.error)setMessage('Se houver uma conta ativa, enviaremos as instruções de recuperação.')}
+ if(mode==='login'){r=await supabase.auth.signInWithPassword({email:email.trim().toLowerCase(),password});if(!r.error)location.replace(from)}
+ else if(mode==='register'){r=await supabase.auth.signUp({email:email.trim().toLowerCase(),password,options:{data:{full_name:name.trim()},emailRedirectTo:location.origin+'/login'}});if(!r.error)setMessage('Confira sua caixa de entrada para confirmar o cadastro.')}
+ else if(mode==='reset'){r=await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(),{redirectTo:location.origin+'/login?recover=1'});if(!r.error)setMessage('Se houver uma conta ativa, enviaremos as instruções de recuperação.')}
  else {r=await supabase.auth.updateUser({password});if(!r.error)location.replace('/Dashboard')}
  if(r?.error)throw r.error;
- }catch(err){setError(err.message)}finally{setBusy(false)}};
+ }catch(err){setError(({invalid_credentials:'E-mail ou senha incorretos.',email_not_confirmed:'Confirme seu e-mail antes de entrar.',over_email_send_rate_limit:'Aguarde alguns minutos para solicitar outro e-mail.',email_address_invalid:'Não foi possível enviar para esse endereço. Confira o e-mail.',unexpected_failure:'Não foi possível completar a solicitação. Tente novamente.'})[err.code]||err.message)}finally{setBusy(false)}};
  const recover=new URLSearchParams(location.search).has('recover');
  useEffect(()=>{const params=new URLSearchParams(location.search);const token_hash=params.get('token_hash');const type=params.get('type');if(!token_hash||!['invite','recovery','email'].includes(type))return;setBusy(true);supabase.auth.verifyOtp({token_hash,type}).then(({error})=>{if(error){setError('Link inválido ou expirado. Solicite um novo acesso.');setMode('login')}else{history.replaceState(null,'','/login?recover=1');setMode('recovery');setMessage('Conta validada. Defina sua senha.')}}).finally(()=>setBusy(false))},[]);
  useEffect(()=>{if(recover)setMode('recovery')},[recover]);

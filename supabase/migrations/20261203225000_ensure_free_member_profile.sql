@@ -1,0 +1,4 @@
+create unique index if not exists user_profile_unique_email on public."UserProfile" (lower(user_email));
+create or replace function public.ensure_member_profile() returns void language plpgsql security invoker set search_path='' as $$ declare e text:=migration_private.member_email(); begin if e is null then raise exception 'Sessao confirmada necessaria'; end if; insert into public."UserProfile"(user_email,membership_type,privacy_show_phone,privacy_show_email) values(e,'free',false,false) on conflict (lower(user_email)) do nothing; end $$;
+revoke all on function public.ensure_member_profile() from public,anon;
+grant execute on function public.ensure_member_profile() to authenticated;
