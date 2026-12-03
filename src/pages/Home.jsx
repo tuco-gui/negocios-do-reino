@@ -278,7 +278,7 @@ export default function Home() {
               <p className="text-lg text-slate-600 mb-8">
                 Conheça os recursos que aproximam fé, trabalho e comunidade.
               </p>
-              <div className="editorial-video-intro"><div className="editorial-icon"><BookOpen size={30}/></div><h3 className="text-2xl font-semibold">Fé, negócios e propósito</h3><p className="text-slate-600 max-w-lg mx-auto">Entenda nossa missão, conheça os princípios e descubra como participar da comunidade.</p><Link to="/About" className="editorial-text-link">Conhecer nossa história</Link></div>
+              <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"><video className="w-full aspect-video bg-slate-900" controls playsInline preload="metadata" poster="/media/alianca-institucional-poster.png" aria-label="Vídeo institucional: conheça a comunidade Aliança Sobrenatural"><source src="/media/alianca-institucional.mp4" type="video/mp4"/><track kind="captions" src="/media/alianca-institucional.vtt" srcLang="pt-BR" label="Português" default/>Seu navegador não oferece reprodução de vídeo. <a href="/media/alianca-institucional.mp4">Baixe o vídeo</a>.</video><div className="px-5 py-4 flex flex-wrap items-center justify-center gap-4"><span className="text-sm text-slate-600">Conheça a comunidade em menos de um minuto.</span><Link to="/About" className="editorial-text-link mt-0">Conhecer nossa história</Link></div></div>
             </motion.div>
           </div>
         </div>
@@ -355,7 +355,7 @@ export default function Home() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {articles.map(article=><Link key={article.id} to={'/ArticleDetail?id='+encodeURIComponent(article.id)} className="editorial-article">
               {article.cover_image?<img src={article.cover_image} alt="" className="w-full aspect-video object-cover" loading="eager"/>:<div className="editorial-article-placeholder"><BookOpen size={40}/></div>}
-              <div className="p-5"><p className="editorial-kicker">{article.category||'Artigos e insights'}</p><h3 className="text-xl font-semibold text-slate-900 mb-3">{article.title}</h3><p className="text-slate-600 line-clamp-3 text-sm">{article.excerpt||''}</p><span className="editorial-text-link">Ler artigo</span></div>
+              <div className="p-5"><p className="editorial-kicker">{({fe_negocios:'Fé & Negócios',gestao:'Gestão',lideranca:'Liderança',marketing:'Marketing',financas:'Finanças',proposito:'Propósito',testemunhos:'Testemunhos',outros:'Outros'})[article.category]||'Artigos e insights'}</p><h3 className="text-xl font-semibold text-slate-900 mb-3">{article.title}</h3><p className="text-slate-600 line-clamp-3 text-sm">{article.excerpt||''}</p><span className="editorial-text-link">Ler artigo</span></div>
             </Link>)}
           </div>
           {!articles.length&&<p className="text-center text-slate-600">{articlesLoading?'Carregando artigos…':'Consulte o blog para acompanhar as publicações da comunidade.'}</p>}
