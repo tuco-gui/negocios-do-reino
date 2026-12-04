@@ -80,7 +80,7 @@ export default function BusinessDetail() {
 
   const handleWhatsApp = () => {
     const phone = business?.whatsapp?.replace(/\D/g, '');
-    window.open(`https://wa.me/55${phone}?text=Olá! Encontrei sua empresa na Conexão Sobrenatural.`, '_blank');
+    window.open(`https://wa.me/55${phone}?text=Olá! Encontrei sua empresa na Aliança Empreendedora.`, '_blank');
   };
 
   const handleShare = () => {

@@ -95,7 +95,7 @@ export default function Dashboard() {
               Olá, {user?.full_name?.split(' ')[0]}! 👋
             </h1>
             <p className="text-slate-500">
-              Bem-vindo de volta à Conexão Sobrenatural
+              Bem-vindo de volta à Aliança Empreendedora
             </p>
           </motion.div>
         </div>

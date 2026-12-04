@@ -36,7 +36,7 @@ export default function Terms() {
                 <div>
                   <p className="font-medium text-slate-800 mb-1">Aviso Importante</p>
                   <p className="text-sm text-slate-600">
-                    A Conexão Sobrenatural é uma plataforma de networking e formação. 
+                    A Aliança Empreendedora é uma plataforma de networking e formação.
                     Não oferecemos aconselhamento financeiro, jurídico ou contábil. 
                     Consulte sempre profissionais qualificados para decisões importantes.
                   </p>
@@ -47,14 +47,14 @@ export default function Terms() {
             <div className="prose prose-slate max-w-none">
               <h2 className="text-2xl font-bold text-slate-800 mb-4">1. Aceitação dos Termos</h2>
               <p className="text-slate-600 mb-6">
-                Ao acessar ou usar a plataforma Conexão Sobrenatural ("Plataforma"), você concorda 
+                Ao acessar ou usar a plataforma Aliança Empreendedora ("Plataforma"), você concorda
                 em estar vinculado a estes Termos de Uso. Se você não concordar com qualquer parte 
                 destes termos, não poderá acessar a Plataforma.
               </p>
 
               <h2 className="text-2xl font-bold text-slate-800 mb-4">2. Descrição do Serviço</h2>
               <p className="text-slate-600 mb-6">
-                A Conexão Sobrenatural é uma comunidade online que oferece:
+                A Aliança Empreendedora é uma comunidade online que oferece:
               </p>
               <ul className="list-disc pl-6 text-slate-600 mb-6 space-y-2">
                 <li>Catálogo de negócios de empreendedores cristãos</li>
@@ -114,7 +114,7 @@ export default function Terms() {
 
               <h2 className="text-2xl font-bold text-slate-800 mb-4">7. Isenção de Responsabilidade</h2>
               <p className="text-slate-600 mb-6">
-                A Conexão Sobrenatural:
+                A Aliança Empreendedora:
               </p>
               <ul className="list-disc pl-6 text-slate-600 mb-6 space-y-2">
                 <li>Não garante resultados específicos pelo uso da plataforma</li>

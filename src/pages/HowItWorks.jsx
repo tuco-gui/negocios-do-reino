@@ -279,7 +279,7 @@ export default function HowItWorks() {
             </h2>
             <p className="text-lg text-slate-300 mb-8">
               Crie sua conta gratuitamente e comece a explorar todos os recursos 
-              da Conexão Sobrenatural hoje mesmo.
+              da Aliança Empreendedora hoje mesmo.
             </p>
             <Link to={createPageUrl("Register")}>
               <Button size="lg" className="bg-amber-500 hover:bg-amber-600 text-white px-8 text-lg">

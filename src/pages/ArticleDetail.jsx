@@ -445,7 +445,7 @@ export default function ArticleDetail() {
             <Card className="my-12 overflow-hidden border-0 shadow-xl">
               <div className="bg-gradient-to-br from-slate-900 via-teal-900 to-slate-900 p-8 md:p-12 text-center text-white">
                 <h3 className="text-2xl md:text-3xl font-bold mb-4">
-                  Faça Parte da Comunidade Aliança Sobrenatural
+                  Faça Parte da Comunidade Aliança Empreendedora
                 </h3>
                 <p className="text-slate-300 mb-6 max-w-2xl mx-auto">
                   Junte-se a empreendedores cristãos que estão transformando seus negócios com propósito e fé.

@@ -226,7 +226,7 @@ export default function Home() {
               <div className="space-y-6 text-lg mb-8">
                 <p className="leading-relaxed">
                   Chega de separar o domingo da segunda-feira. A{" "}
-                  <strong>Aliança Sobrenatural integra sua fé à sua estratégia de gestão</strong>, 
+                  <strong>Aliança Empreendedora integra sua fé à sua estratégia de gestão</strong>,
                   para que o trabalho e os negócios reflitam os valores que você pratica.
                 </p>
               </div>
@@ -268,7 +268,7 @@ export default function Home() {
           <div className="max-w-5xl mx-auto">
             <div className="text-center max-w-3xl mx-auto mb-10">
               <p className="editorial-kicker">Fé, trabalho e comunidade</p>
-              <h2 className="text-3xl md:text-4xl font-semibold text-slate-900 mb-4">O que é a Aliança Sobrenatural?</h2>
+              <h2 className="text-3xl md:text-4xl font-semibold text-slate-900 mb-4">O que é a Aliança Empreendedora?</h2>
               <p className="text-base md:text-lg text-slate-600 leading-relaxed">Uma comunidade de empreendedores cristãos que compartilham conhecimento, desenvolvem seus negócios e cultivam uma vida espiritual alinhada aos seus valores. Um espaço para aprender, contribuir e caminhar juntos.</p>
             </div>
             <div className="grid md:grid-cols-3 gap-4">
@@ -455,7 +455,7 @@ export default function Home() {
               </h2>
               
               <p className="text-lg text-slate-300 mb-8 leading-relaxed">
-                Ao entrar na Aliança Sobrenatural, você recebe:
+                Ao entrar na Aliança Empreendedora, você recebe:
               </p>
 
               <ul className="space-y-4 mb-10">

@@ -105,7 +105,7 @@ Seja profundo, inspirador e prático. Use linguagem moderna e relevante.`;
     e.preventDefault();
     createMutation.mutate({
       ...formData,
-      author_name: 'Aliança Sobrenatural',
+      author_name: 'Aliança Empreendedora',
       is_published: true
     });
   };

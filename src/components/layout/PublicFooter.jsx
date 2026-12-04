@@ -35,9 +35,9 @@ export default function PublicFooter() {
           <div className="lg:col-span-2">
             <div className="mb-4">
               <img 
-                src="https://gdayhlbbivwahvuolibf.supabase.co/storage/v1/object/public/community-media/legacy/a8d766dfd_Designsemnome2.png"
-                alt="Aliança Sobrenatural"
-                className="h-16 object-contain"
+                src="/brand/logo-alianca-colorido-web.png"
+                alt="Aliança Empreendedora"
+                className="h-28 w-auto object-contain"
               />
             </div>
             <p className="text-slate-400 mb-6 max-w-md">
@@ -102,7 +102,7 @@ export default function PublicFooter() {
         {/* Bottom */}
         <div className="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-slate-300 text-sm">
-            © {new Date().getFullYear()} Aliança Sobrenatural. Todos os direitos reservados.
+            © {new Date().getFullYear()} Aliança Empreendedora. Todos os direitos reservados.
           </p>
           <p className="text-slate-500 text-sm flex items-center gap-1">
             <a href="https://figueiramarketing.com.br" target="_blank" rel="noopener noreferrer" className="hover:underline">Feito pela Figueira Marketing</a>

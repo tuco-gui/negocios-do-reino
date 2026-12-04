@@ -110,9 +110,9 @@ export default function Layout({ children, currentPageName }) {
       {/* Mobile Header */}
       <div className="lg:hidden sticky top-0 z-40 bg-white border-b px-4 py-3 flex items-center justify-between">
         <img 
-          src="https://gdayhlbbivwahvuolibf.supabase.co/storage/v1/object/public/community-media/legacy/a8d766dfd_Designsemnome2.png"
-          alt="Aliança Sobrenatural"
-          className="h-10 object-contain"
+          src="/brand/logo-alianca-preto-web.png"
+          alt="Aliança Empreendedora"
+          className="h-14 w-auto object-contain"
         />
         
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>

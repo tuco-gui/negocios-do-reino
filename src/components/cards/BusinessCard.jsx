@@ -32,7 +32,7 @@ export default function BusinessCard({ business, onClick }) {
   const handleWhatsApp = (e) => {
     e.stopPropagation();
     const phone = business.whatsapp?.replace(/\D/g, '');
-    window.open(`https://wa.me/55${phone}?text=Olá! Encontrei sua empresa na Aliança Sobrenatural.`, '_blank');
+    window.open(`https://wa.me/55${phone}?text=Olá! Encontrei sua empresa na Aliança Empreendedora.`, '_blank');
   };
 
   const handleEmail = (e) => {

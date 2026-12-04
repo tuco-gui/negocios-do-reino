@@ -159,7 +159,7 @@ export default function EbookDownloadModal({
           </Button>
 
           <p className="text-xs text-slate-500 text-center">
-            Ao baixar, você concorda em receber conteúdos exclusivos da Aliança Sobrenatural
+            Ao baixar, você concorda em receber conteúdos exclusivos da Aliança Empreendedora
           </p>
         </form>
       </DialogContent>

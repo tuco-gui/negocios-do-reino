@@ -60,7 +60,7 @@ export default function Contact() {
                 <span className="text-amber-600">conosco</span>
               </h1>
               <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-                Tem dúvidas, sugestões ou quer saber mais sobre a Conexão Sobrenatural? 
+                Tem dúvidas, sugestões ou quer saber mais sobre a Aliança Empreendedora?
                 Estamos aqui para ajudar!
               </p>
             </motion.div>
