@@ -10,4 +10,4 @@ Firecrawl extraiu branding e HTML, e retornou URLs de captura integral. A análi
 Vite, React, Tailwind, Supabase. Não criar infraestrutura, alterar permissões ou usar serviços pagos para esta revisão. Referência criativa: https://github.com/tuco-gui/figueira-marketing-skills/blob/main/skills/figueira-creative-routing/SKILL.md
 
 ## Identidade visual — Aliança Empreendedora
-Arquivos PNG oficiais em public/brand: colorido, preto e branco, com transparência. Os arquivos -web são recortes de margem para uso na interface; os originais são preservados. Preto em fundos claros; colorido ou branco em fundos escuros.
+Arquivos PNG oficiais em public/brand: colorido, preto e branco, com transparência. Os arquivos -web são recortes de margem para uso na interface; os originais são preservados. A versão laranja e branca é a marca principal em todas as interfaces. Em superfícies claras, aplique sobre uma pequena base azul-marinho (#0b2035) para preservar a legibilidade; as versões monocromáticas permanecem disponíveis no acervo.

@@ -6,10 +6,10 @@ export default function Logo({ size = 'default', variant = 'full', className = '
   return (
     <div className={`flex items-center ${className}`}>
       <img
-        src={isIcon ? '/brand/simbolo-alianca.png' : '/brand/logo-alianca-preto-web.png'}
+        src={isIcon ? '/brand/simbolo-alianca.png' : '/brand/logo-alianca-colorido-web.png'}
         alt="Aliança Empreendedora"
         style={{ height: isIcon ? 28 : (heights[size] || heights.default) }}
-        className="w-auto object-contain"
+        className={isIcon ? "w-auto object-contain" : "w-auto object-contain bg-[#0b2035] rounded-md px-2 py-1"}
       />
     </div>
   );
