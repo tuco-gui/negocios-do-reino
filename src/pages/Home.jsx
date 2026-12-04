@@ -262,24 +262,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why Join Section */}
-      <section className="bg-slate-100 py-20 lg:py-28">
+      {/* Como a comunidade funciona */}
+      <section id="como-participar" className="bg-stone-100 py-16 lg:py-24">
         <div className="container mx-auto px-4">
-          <div className="text-center max-w-4xl mx-auto mb-16">
-            <motion.div
-              initial={false}
-                whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-3xl md:text-4xl font-semibold text-slate-800 mb-6">
-                POR QUE VOCÊ PRECISA DA{" "}
-                <span className="text-orange-500">ALIANÇA AGORA?</span>
-              </h2>
-              <p className="text-lg text-slate-600 mb-8">
-                Conheça os recursos que aproximam fé, trabalho e comunidade.
-              </p>
-              <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"><video className="w-full aspect-video bg-slate-900" controls playsInline preload="metadata" poster="/media/alianca-institucional-poster.png" aria-label="Vídeo institucional: conheça a comunidade Aliança Sobrenatural"><source src="/media/alianca-institucional.mp4" type="video/mp4"/><track kind="captions" src="/media/alianca-institucional.vtt" srcLang="pt-BR" label="Português" default/>Seu navegador não oferece reprodução de vídeo. <a href="/media/alianca-institucional.mp4">Baixe o vídeo</a>.</video><div className="px-5 py-4 flex flex-wrap items-center justify-center gap-4"><span className="text-sm text-slate-600">Conheça a comunidade em menos de um minuto.</span><Link to="/About" className="editorial-text-link mt-0">Conhecer nossa história</Link></div></div>
-            </motion.div>
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <p className="editorial-kicker">Fé, trabalho e comunidade</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-slate-900 mb-4">O que é a Aliança Sobrenatural?</h2>
+              <p className="text-base md:text-lg text-slate-600 leading-relaxed">Uma comunidade de empreendedores cristãos que compartilham conhecimento, desenvolvem seus negócios e cultivam uma vida espiritual alinhada aos seus valores. Um espaço para aprender, contribuir e caminhar juntos.</p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-4">
+              {[
+                { icon: BookOpen, title: "Conheça", text: "Explore os cursos, artigos, empresas, Bíblia e conteúdos espirituais, mesmo sem ter uma conta.", to: "/Courses", label: "Explorar o Instituto" },
+                { icon: Building2, title: "Faça parte", text: "Crie sua conta gratuita, apresente sua empresa e aproveite os recursos disponíveis para membros.", to: "/register", label: "Criar conta gratuita" },
+                { icon: MessageSquare, title: "Cresça em comunidade", text: "Compartilhe experiências, participe dos fóruns e estabeleça conexões com outros empreendedores.", to: "/Forums", label: "Conhecer os fóruns" }
+              ].map(({icon: Icon, title, text, to, label}) => (
+                <Link key={title} to={to} className="editorial-resource">
+                  <div className="editorial-icon"><Icon size={26} strokeWidth={1.75}/></div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                  <span>{label}</span>
+                </Link>
+              ))}
+            </div>
+            <div className="text-center mt-8">
+              <Link to="/About" className="editorial-text-link">Saiba mais sobre nossa missão e nossos valores</Link>
+            </div>
           </div>
         </div>
       </section>
